@@ -67,7 +67,7 @@ public class SpinLetterMod implements ModInitializer {
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(Commands.literal("spinletter")
-                .requires(source -> source.hasPermission(2))
+                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("start")
                     .executes(ctx -> {
                         startGame(ctx.getSource().getServer());
@@ -172,7 +172,7 @@ public class SpinLetterMod implements ModInitializer {
                     currentPhase = Phase.VANISHED;
                     phaseTicks = VANISHED_TICKS;
                     sendTitle(server, "§c§lGONE!", "§7Only §a" + activeLetter + " §7blocks remain! Back in 5s", 0, 30, 10);
-                    playSound(server, SoundEvents.ENTITY_ENDERMAN_TELEPORT, 1.0f, 0.7f);
+                    playSound(server, SoundEvents.ENDERMAN_TELEPORT, 1.0f, 0.7f);
                 }
             }
 
@@ -186,7 +186,7 @@ public class SpinLetterMod implements ModInitializer {
                     currentPhase = Phase.WAITING;
                     phaseTicks = waitIntervalTicks;
                     sendTitle(server, "§a§lBLOCKS BACK!", "§7Next spin in " + (waitIntervalTicks / 20) + "s", 0, 25, 10);
-                    playSound(server, SoundEvents.BLOCK_BEACON_ACTIVATE, 0.8f, 1.3f);
+                    playSound(server, SoundEvents.BEACON_ACTIVATE, 0.8f, 1.3f);
                 }
             }
         }
