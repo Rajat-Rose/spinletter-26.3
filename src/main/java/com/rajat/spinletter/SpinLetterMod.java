@@ -167,7 +167,7 @@ public class SpinLetterMod implements ModInitializer {
 
             // Check current biome name letters as well
             Holder<Biome> biomeHolder = level.getBiome(pPos);
-            biomeHolder.unwrapKey().ifPresent(key -> addFirstChar(validLetters, key.location().getPath()));
+            biomeHolder.unwrapKey().ifPresent(key -> addFirstChar(validLetters, key.identifier().getPath()));
 
             // Check blocks from bedrock up to playerY + VERTICAL_UP within scanRadius
             int minY = level.getMinY();
@@ -188,12 +188,13 @@ public class SpinLetterMod implements ModInitializer {
             }
         }
 
-        // Check recipe outputs that can be crafted with held items
-        for (RecipeHolder<?> holder : server.getRecipeManager().getRecipes()) {
-            ItemStack result = holder.value().getResultItem(server.registryAccess());
-            if (!result.isEmpty() && canPotentiallyCraftFromInventory(result, heldItemIds)) {
-                addFirstChar(validLetters, BuiltInRegistries.ITEM.getKey(result.getItem()).getPath());
-                addFirstChar(validLetters, result.getHoverName().getString());
+        // Check recipe IDs that can potentially be crafted from held inventory items
+        if (!heldItemIds.isEmpty()) {
+            for (RecipeHolder<?> holder : server.getRecipeManager().getRecipes()) {
+                String recipePath = holder.id().identifier().getPath();
+                if (canPotentiallyCraftFromInventory(recipePath, heldItemIds)) {
+                    addFirstChar(validLetters, recipePath);
+                }
             }
         }
 
@@ -215,16 +216,13 @@ public class SpinLetterMod implements ModInitializer {
         return FALLBACK_LETTERS[RANDOM.nextInt(FALLBACK_LETTERS.length)];
     }
 
-    private boolean canPotentiallyCraftFromInventory(ItemStack result, Set<String> heldItemIds) {
-        if (heldItemIds.isEmpty()) return false;
-        String resPath = BuiltInRegistries.ITEM.getKey(result.getItem()).getPath();
+    private boolean canPotentiallyCraftFromInventory(String recipePath, Set<String> heldItemIds) {
+        if (recipePath == null || recipePath.isEmpty() || heldItemIds.isEmpty()) return false;
         for (String held : heldItemIds) {
             if (held.contains("log") || held.contains("planks") || held.contains("cobblestone")
                 || held.contains("stone") || held.contains("stick") || held.contains("ingot")
                 || held.contains("wool") || held.contains("sand")) {
-                if (!resPath.isEmpty()) {
-                    return true;
-                }
+                return true;
             }
         }
         return false;
