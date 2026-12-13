@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "spinletter",
+  "version": "${version}",
+  "name": "Spin The Letter",
+  "description": "Every 50s spins a letter, deletes non-matching blocks around Survival players for 5s, then safely restores them!",
+  "authors": ["Rajat"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.rajat.spinletter.SpinLetterMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
